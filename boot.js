@@ -15,7 +15,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(VAULT.norm(inp.va
  catch(e){bad("取り込めませんでした。通信を確かめて、もう一度押してください。")}});
 try{const k=await VAULT.getKey();if(k){say("開いています…");const m=await VAULT.remote();if(await VAULT.check(k,m))return await start(m,k);say("合言葉が変わりました。新しい合言葉を入れてください。")}
  else if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)say("先に、共有メニューの「ホーム画面に追加」でアイコンを作ってください。合言葉は、アイコンから開いた画面で入れます（Safariとは保存場所が別のためです）。");
- else say("合言葉を入れるのは最初の1回だけです。音声が約26MBあるので、Wi-Fiで開くのがおすすめです。")}
+ else say("合言葉を入れるのは最初の1回だけです。音声が約30MBあるので、Wi-Fiで開くのがおすすめです。")}
 catch(e){return bad("取り込めませんでした。通信を確かめてください。")}
 form.hidden=false;
 })();

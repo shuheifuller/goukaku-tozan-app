@@ -1,6 +1,6 @@
-// 版: b9efdf7477
+// 版: 85d8ca092d
 importScripts("vault.js");
-const SHELL="gk-shell-b9efdf7477",FONT="gk-font",FILES=["./","boot.js","vault.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const SHELL="gk-shell-85d8ca092d",FONT="gk-font",FILES=["./","boot.js","vault.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 addEventListener("install",e=>{skipWaiting();e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
 addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("gk-shell-")&&k!==SHELL)await caches.delete(k);await clients.claim()})()));
 async function site(req,p){const m=await VAULT.local();
